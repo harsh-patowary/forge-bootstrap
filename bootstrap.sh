@@ -13,5 +13,6 @@ info "Starting Forge Bootstrap"
 "$ROOT/install/git.sh"
 "$ROOT/install/shell.sh"
 "$ROOT/install/terminal.sh"
+"$ROOT/install/dev.sh"
 
 success "Forge bootstrap completed successfully."

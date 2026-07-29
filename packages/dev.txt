@@ -1,0 +1,7 @@
+gcc
+g++
+clang
+cmake
+make
+pkg-config
+git-lfs

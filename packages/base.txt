@@ -1,0 +1,7 @@
+git
+curl
+wget
+unzip
+build-essential
+ca-certificates
+software-properties-common

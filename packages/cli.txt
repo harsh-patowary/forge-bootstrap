@@ -1,0 +1,10 @@
+zsh
+eza
+bat
+fd-find
+ripgrep
+fzf
+zoxide
+btop
+hyperfine
+neovim
