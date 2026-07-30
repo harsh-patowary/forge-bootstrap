@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+COMMAND_DIR="$ROOT/commands"
+
+COMMAND="${1:-help}"
+shift || true
+
+case "$COMMAND" in
+    version|--version|-v)
+        if [[ -f "$ROOT/VERSION" ]]; then
+            cat "$ROOT/VERSION"
+        else
+            echo "Development Build"
+        fi
+        exit 0
+        ;;
+esac
+
+SCRIPT="$COMMAND_DIR/${COMMAND}.sh"
+
+if [[ -x "$SCRIPT" ]]; then
+    exec "$SCRIPT" "$@"
+fi
+
+echo
+echo "Forge: unknown command '$COMMAND'"
+echo
+
+exec "$COMMAND_DIR/help.sh"

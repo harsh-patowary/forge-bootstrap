@@ -2,6 +2,19 @@
 
 set -euo pipefail
 
+
+CONFIG="$ROOT/config/forge.conf"
+
+if [[ ! -f "$CONFIG" ]]; then
+    echo "Forge configuration not found."
+    exit 1
+fi
+
+source "$CONFIG"
+
+
+
+
 BLUE="\033[1;34m"
 GREEN="\033[1;32m"
 YELLOW="\033[1;33m"
