@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0
+
+- Added Rust, C++, Java, Python, and Go installer flows.
+- Extended the shared module registry to cover the v0.4 language set.
+- Regenerated package and version documentation for the language milestone.
+
 ## v0.3.0
 
 - Introduced a shared module registry for v0.3 installers and docs.
