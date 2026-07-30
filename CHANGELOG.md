@@ -2,6 +2,8 @@
 
 ## v0.4.0
 
+- Added the `forge install` modular entrypoint.
+- Routed bootstrap through the install command for the module set.
 - Added Rust, C++, Java, Python, and Go installer flows.
 - Extended the shared module registry to cover the v0.4 language set.
 - Regenerated package and version documentation for the language milestone.

@@ -1,0 +1,1 @@
+# Next.js tooling is installed globally via npm (create-next-app)

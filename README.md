@@ -5,6 +5,7 @@ Forge Bootstrap installs the base workstation, CLI tooling, development utilitie
 ## Entry Points
 
 - `forge bootstrap`
+- `forge install`
 - `forge deploy`
 - `forge doctor`
 - `forge benchmark`

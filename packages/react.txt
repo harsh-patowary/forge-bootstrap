@@ -1,0 +1,1 @@
+# React tooling is installed globally via npm (create-vite)

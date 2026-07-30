@@ -9,6 +9,7 @@ Forge
 Usage:
 
 forge bootstrap
+forge install
 forge deploy
 forge doctor
 forge benchmark
@@ -26,6 +27,10 @@ forge cpp
 forge java
 forge python
 forge go
+forge nodejs
+forge npm
+forge pnpm
+forge react
 forge version
 forge help
 

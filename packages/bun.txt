@@ -1,0 +1,1 @@
+# Bun is installed from the official Bun installer
