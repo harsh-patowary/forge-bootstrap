@@ -34,3 +34,21 @@ Ghostty:
 $(ghostty +version | head -1)
 
 EOF
+
+for module in $(module_list_v03); do
+	printf '%s:\n' "$(module_label "$module")" >> "$OUT"
+	if [[ "$module" == docker ]]; then
+		if module_version "$module" 2>/dev/null; then
+			module_version "$module" 2>/dev/null | sed -n '1,2p' >> "$OUT"
+		else
+			echo Not Installed >> "$OUT"
+		fi
+	else
+		if module_version "$module" 2>/dev/null; then
+			module_version "$module" 2>/dev/null >> "$OUT"
+		else
+			echo Not Installed >> "$OUT"
+		fi
+	fi
+	printf '\n' >> "$OUT"
+done

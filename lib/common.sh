@@ -12,6 +12,8 @@ fi
 
 source "$CONFIG"
 
+source "$ROOT/lib/modules.sh"
+
 
 
 
