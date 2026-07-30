@@ -28,6 +28,6 @@ append_manifest "Base" "$BOOTSTRAP_DIR/packages/base.txt"
 append_manifest "CLI" "$BOOTSTRAP_DIR/packages/cli.txt"
 append_manifest "Development" "$BOOTSTRAP_DIR/packages/dev.txt"
 
-for module in $(module_list_v03); do
+for module in $(module_list_all); do
 	append_manifest "$(module_label "$module")" "$(module_manifest_path "$module")"
 done

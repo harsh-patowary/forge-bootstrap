@@ -7,7 +7,15 @@ source "$ROOT/lib/common.sh"
 
 info "Docker packages"
 
-module_install docker
+if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+    success "Docker: $(module_version docker | sed -n '1p')"
+    success "Docker Compose: $(module_version docker | sed -n '2p')"
+else
+    module_install docker
+
+    success "Docker: $(module_version docker | sed -n '1p')"
+    success "Docker Compose: $(module_version docker | sed -n '2p')"
+fi
 
 if ! getent group docker >/dev/null 2>&1; then
     sudo groupadd docker
@@ -21,7 +29,3 @@ fi
 if command -v systemctl >/dev/null 2>&1; then
     sudo systemctl enable --now docker >/dev/null 2>&1 || true
 fi
-
-docker_versions="$(module_version docker)"
-success "Docker: $(printf '%s\n' "$docker_versions" | sed -n '1p')"
-success "Docker Compose: $(printf '%s\n' "$docker_versions" | sed -n '2p')"

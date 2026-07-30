@@ -35,20 +35,13 @@ $(ghostty +version | head -1)
 
 EOF
 
-for module in $(module_list_v03); do
+for module in $(module_list_all); do
 	printf '%s:\n' "$(module_label "$module")" >> "$OUT"
-	if [[ "$module" == docker ]]; then
-		if module_version "$module" 2>/dev/null; then
-			module_version "$module" 2>/dev/null | sed -n '1,2p' >> "$OUT"
-		else
-			echo Not Installed >> "$OUT"
-		fi
+	version_output="$(module_version "$module" 2>/dev/null || true)"
+	if [[ -n "$version_output" ]]; then
+		printf '%s\n' "$version_output" >> "$OUT"
 	else
-		if module_version "$module" 2>/dev/null; then
-			module_version "$module" 2>/dev/null >> "$OUT"
-		else
-			echo Not Installed >> "$OUT"
-		fi
+		echo Not Installed >> "$OUT"
 	fi
 	printf '\n' >> "$OUT"
 done

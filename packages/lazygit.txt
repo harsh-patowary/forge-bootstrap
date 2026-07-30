@@ -1,1 +1,1 @@
-lazygit
+# Installed from upstream release binary
