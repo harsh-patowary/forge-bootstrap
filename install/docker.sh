@@ -7,7 +7,8 @@ source "$ROOT/lib/common.sh"
 
 info "Docker packages"
 
-if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+if command -v docker >/dev/null 2>&1 &&
+   { docker compose version >/dev/null 2>&1 || docker-compose --version >/dev/null 2>&1; }; then
     success "Docker: $(module_version docker | sed -n '1p')"
     success "Docker Compose: $(module_version docker | sed -n '2p')"
 else

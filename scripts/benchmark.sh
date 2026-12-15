@@ -7,31 +7,30 @@ source "$ROOT/lib/common.sh"
 
 mkdir -p "$DOCS_DIR/benchmarks"
 
-GHOSTTY=$(hyperfine --warmup 5 'ghostty -e true' --runs 10 --export-json /tmp/ghostty.json >/dev/null 2>&1 || true)
-GNOME=$(hyperfine --warmup 5 'gnome-terminal -- true' --runs 10 --export-json /tmp/gnome.json >/dev/null 2>&1 || true)
+require_command hyperfine
 
-python3 <<'PY'
-import json
-from pathlib import Path
+commands=()
+for terminal in ghostty konsole gnome-terminal kitty alacritty; do
+    if ! command -v "$terminal" >/dev/null 2>&1; then
+        continue
+    fi
 
-def mean(path):
-    data = json.load(open(path))
-    return data["results"][0]["mean"]
+    case "$terminal" in
+        ghostty) command="ghostty -e true" ;;
+        konsole) command="konsole -e true" ;;
+        gnome-terminal) command="gnome-terminal -- true" ;;
+        kitty) command="kitty -- true" ;;
+        alacritty) command="alacritty -e true" ;;
+    esac
+    commands+=(-n "$terminal" "$command")
+done
 
-g = mean("/tmp/ghostty.json")
-n = mean("/tmp/gnome.json")
+if [[ ${#commands[@]} -eq 0 ]]; then
+    die "No supported terminal emulator found to benchmark."
+fi
 
-out = Path.home() / "dev/Forge/forge-docs/benchmarks/terminal.md"
-
-out.write_text(f"""# Terminal Benchmark
-
-| Terminal | Mean Startup |
-|----------|-------------:|
-| Ghostty | {g:.3f} s |
-| GNOME Terminal | {n:.3f} s |
-
-Generated automatically.
-""")
-PY
+hyperfine --warmup 1 --runs 5 \
+    --export-markdown "$DOCS_DIR/benchmarks/terminal.md" \
+    "${commands[@]}"
 
 echo "Benchmark complete."

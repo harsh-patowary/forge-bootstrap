@@ -1,1 +1,1 @@
-android-sdk
+# Installed from Google's Android command-line tools by install/android-sdk.sh.

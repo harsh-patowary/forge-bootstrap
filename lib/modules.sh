@@ -179,7 +179,11 @@ module_version() {
             ;;
         docker)
             docker --version
-            docker compose version
+            if docker compose version >/dev/null 2>&1; then
+                docker compose version
+            else
+                docker-compose --version
+            fi
             ;;
         rust)
             rustc --version
@@ -229,10 +233,13 @@ module_version() {
             flutter --version | head -1
             ;;
         android-sdk)
-            if command -v sdkmanager >/dev/null 2>&1; then
+            local sdkmanager="${ANDROID_SDK_ROOT:-$FORGE_ROOT/android-sdk}/cmdline-tools/latest/bin/sdkmanager"
+            if [[ -x "$sdkmanager" ]]; then
+                "$sdkmanager" --version
+            elif command -v sdkmanager >/dev/null 2>&1; then
                 sdkmanager --version
             else
-                echo "android-sdk package installed"
+                echo "Not Installed"
             fi
             ;;
         adb)

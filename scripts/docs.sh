@@ -13,7 +13,7 @@ do
     bash "$script"
 done
 
-forge doctor > "$DOCS_DIR/generated/doctor.md"
+"$BOOTSTRAP_DIR/bin/forge" doctor > "$DOCS_DIR/generated/doctor.md"
 
 echo
 echo "Documentation updated."

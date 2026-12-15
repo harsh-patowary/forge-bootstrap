@@ -6,6 +6,7 @@ source "$ROOT/lib/common.sh"
 
 mkdir -p "$DOCS_DIR/generated"
 OUT="$DOCS_DIR/generated/inventory.md"
+OS_DESCRIPTION="$(. /etc/os-release && printf '%s' "$PRETTY_NAME")"
 
 cat > "$OUT" <<EOF
 # Inventory
@@ -25,7 +26,7 @@ Kernel:
 $(uname -r)
 
 OS:
-$(lsb_release -ds)
+$OS_DESCRIPTION
 
 Architecture:
 $(uname -m)

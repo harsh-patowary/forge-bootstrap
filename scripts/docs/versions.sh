@@ -31,7 +31,7 @@ Java:
 $(java --version 2>/dev/null | head -1 || echo Not Installed)
 
 Ghostty:
-$(ghostty +version | head -1)
+$(ghostty +version 2>/dev/null | head -1 || echo Not Installed)
 
 EOF
 

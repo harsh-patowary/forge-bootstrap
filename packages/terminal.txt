@@ -1,0 +1,1 @@
+# A terminal emulator is supplied by the desktop environment.
